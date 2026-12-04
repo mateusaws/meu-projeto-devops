@@ -1,6 +1,9 @@
 #!/bin/bash
 set -e
-echo "[BUILD] Montando a aplicacao..."
-mkdir -p ~/meu-projeto-devops/app
-echo "<h1>Bootcamp DevOps Matera 2026</h1><p>Build em $(date '+%d/%m/%Y %H:%M:%S')</p>" > ~/meu-projeto-devops/app/index.html
-echo "[BUILD] OK - app/index.html gerado."
+echo "[TEST] Verificando a aplicacao..."
+if grep -q "Bootcamp DevOps Matera 2026" ~/meu-projeto-devops/app/index.html; then
+    echo "[TEST] OK - conteudo esperado encontrado."
+else
+    echo "[TEST] FALHOU - conteudo esperado nao encontrado!"
+    exit 1
+
